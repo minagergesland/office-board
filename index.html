@@ -1,1 +1,29 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>لوحة متابعة الشغل — شركة الكماكم</title>
+    <style>html,body{margin:0;background:#0d1114;color:#e8e2d9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}</style>
+    <link rel="stylesheet" href="./4-main.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (async function () {
+        var box = await (await fetch('./5-data.enc.json', { cache: 'no-store' })).text();
+        var data = document.createElement('script');
+        data.type = 'application/json';
+        data.id = 'board-data';
+        data.textContent = box;
+        document.body.appendChild(data);
+        var app = document.createElement('script');
+        app.type = 'module';
+        app.src = './3-main.js';
+        document.body.appendChild(app);
+      })();
+    </script>
+  </body>
+</html>
