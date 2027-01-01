@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>لوحة متابعة الشغل — شركة الكماكم (معاينة retry)</title>
+    <style>html,body{margin:0;background:#0d1114;color:#e8e2d9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}</style>
+    <link rel="stylesheet" href="./preview-4-main.css" />
+    <script>
+      (function () {
+        var base = location.pathname.replace(/[^/]*$/, "");
+        function routeFromHash() {
+          var h = location.hash.replace(/^#!?/, "");
+          return h && h.charAt(0) === "/" ? h : "/";
+        }
+        window.instinctFile = {
+          initialRoute: routeFromHash(),
+          route: function (p) {
+            var path = p && p.charAt(0) === "/" ? p : "/";
+            if (path === "/" && !location.hash) return;
+            var next = "#" + path;
+            if (location.hash !== next) {
+              history.replaceState(null, "", base + next);
+            }
+          }
+        };
+        window.addEventListener("hashchange", function () {
+          window.dispatchEvent(new CustomEvent("instinct-route", { detail: routeFromHash() }));
+        });
+        function fixLinks(root) {
+          var links = (root || document).querySelectorAll('a[href^="/"]');
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var p = a.getAttribute("href");
+            if (p && p.charAt(0) === "/") a.setAttribute("href", "#" + p);
+          }
+        }
+        function watchNav() {
+          var nav = document.querySelector(".mcc-nav");
+          if (!nav) { setTimeout(watchNav, 400); return; }
+          fixLinks(nav);
+          new MutationObserver(function () { fixLinks(nav); }).observe(nav, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["href"]
+          });
+        }
+        document.addEventListener("DOMContentLoaded", function () { fixLinks(document); watchNav(); });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="./preview-3-main-retry.js?v=20270101b"></script>
+  </body>
+</html>
