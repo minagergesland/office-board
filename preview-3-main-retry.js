@@ -24,7 +24,8 @@
   tryData(1).then(function(t){
     window.__boardRetry.attempts=1;
     var el=document.getElementById('board-data');
-    if(el) el.textContent=t;
+    if(!el){ el=document.createElement('script'); el.type='application/json'; el.id='board-data'; document.body.appendChild(el); }
+    el.textContent=t;
   }).catch(function(e){
     window.__boardRetry.error=String(e&&e.message||e);
     console.error('board data failed after retries', e);
